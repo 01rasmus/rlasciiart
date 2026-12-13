@@ -51,6 +51,6 @@ cc -Iinclude -shared -fPIC $(find ./src -name "*.c") -O3 -lm -o librlasciiart.so
 Altough just including them separately into your build system is probably sufficient.
 
 ## References
-- the [stb](https://github.com/nothings/stb) repo for the `stb_image.h` library.
-- the [stb_image_resize](https://github.com/nothings/stb_image_resize) repo for the `stb_image_resize2.h` library.
+- The [stb](https://github.com/nothings/stb) repo for the `stb_image.h` library.
+- The [stb_image_resize](https://github.com/nothings/stb_image_resize) repo for the `stb_image_resize2.h` library.
 - [Ascii Magic](https://www.ascii-magic.com/blog/floyd-steinberg-dithering) for a reference on how to implement Floyd-Steinberg dithering.
