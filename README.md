@@ -43,7 +43,7 @@ It can be installed like so:
 ```sh
 cc -Iinclude main.c $(find ./src -name "*.c") -O3 -lm -o ~/.local/bin/rlasciiart
 ```
-It can also be used as a library. In that case, all the files in the `src` file except for main.c needs to be compiled.  
+It can also be used as a library. In that case, only the files in the `src` needs to be compiled.  
 For example, it can be compiled into a shared library like this.
 ```sh
 cc -Iinclude -shared -fPIC $(find ./src -name "*.c") -O3 -lm -o librlasciiart.so
