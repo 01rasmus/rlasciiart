@@ -8,6 +8,32 @@ usage: rlasciiart <image> <size> <palette>
 ```
 The tool will output the ASCII art into `stdout`.
 
+For example, this command of a dinosaur image I have:
+```sh
+rlasciiart dino.jpg 48 " .:+*#"
+```
+Produces this image:
+```
+                                   ::++*+*++..  
+                                 .++****#*****+.
+                                 :*************+
+                                .+******+++:+::.
+                                .+*****.        
+                          ...:.::*****.         
+                 ....:++++:++********:          
+              ..:++:+***+:++++*******:   ....   
+            .:++*++:+****++*+**#*#****+.:++:+:. 
+          .++*+::.:+***#****+*****+..+***:   :*.
+       .:++:..   .+****#*****+***:::: ..     .++
+    .:::..     .+++**+:.:.+**#*::..+*+:       . 
+ .::...       :***++:.   .*#*+:     +***:       
+..           :*+:.       +#*:      .+:*+:       
+             +*+         +**.     .:..+.        
+            .*#*++:.     :***:.       .         
+            :+****+.      +*****+:::            
+             .:....        ::++++*+:.           
+```
+
 ## How to Build
 The library can be built as a standalone executable with the following command on linux:
 ```sh
