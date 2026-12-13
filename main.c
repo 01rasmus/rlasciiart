@@ -83,7 +83,7 @@ int main(int argc, char **argv) {
         goto done;
     }
 
-    rlaa_draw_lum_map(lm, palette);
+    rlaa_draw_lum_map(lm, palette, stdout);
     res = 0;
 done:
     rlaa_img_free(img);
