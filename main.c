@@ -21,11 +21,6 @@ int main(int argc, char **argv) {
     long size = 0;
 
     //parse arguments
-    if(argc < 4) {
-        print_usage(argv[0]);
-        goto done;
-    }
-
     for(int i = 1; i < argc; i++) {
         if(strcmp(argv[i], "--help") == 0) {
             print_usage(argv[0]);
@@ -34,6 +29,14 @@ int main(int argc, char **argv) {
         }
     }
 
+    //we need 4 arguments
+    int expected_arg_n = 4;
+    if(argc < expected_arg_n) {
+        fprintf(stderr, "error: expected %i arguments but got %i\n", expected_arg_n - 1, argc - 1);
+        print_usage(argv[0]);
+        goto done;
+    }
+    
     errno = 0;
     char *end;
     filepath = argv[1];
@@ -42,26 +45,26 @@ int main(int argc, char **argv) {
 
     //check arguments
     if(!filepath) {
-        printf("error: the image file path '%s' is invalid\n", argv[1]);
+        fprintf(stderr, "error: the image file path '%s' is invalid\n", argv[1]);
         goto done;
     }
 
     if(errno == ERANGE || size > INT_MAX) {
         if(size > 0) {
-            printf("error: the size '%s' is invalid. value was too large\n", argv[2]);
+            fprintf(stderr, "error: the size '%s' is invalid. value was too large\n", argv[2]);
         } else {
-            printf("error: the size '%s' is invalid. value was too small, and it cannot be zero or lower\n", argv[2]);
+            fprintf(stderr, "error: the size '%s' is invalid. value was too small, and it cannot be zero or lower\n", argv[2]);
         }
         goto done;
     }
 
     if(size <= 0 || end != argv[2] + strlen(argv[2])){
-        printf("error: the size '%s' is invalid. it must be a positive integer\n", argv[2]);
+        fprintf(stderr, "error: the size '%s' is invalid. it must be a positive integer\n", argv[2]);
         goto done;
     }
 
     if(!palette || strlen(palette) <= 1) {
-        printf("error: the palette '%s' is invalid. a palette must have at least 2 values\n", argv[3]);
+        fprintf(stderr, "error: the palette '%s' is invalid. a palette must have at least 2 values\n", argv[3]);
         goto done;
     }
 

@@ -44,11 +44,11 @@ It can be installed like so:
 cc -Iinclude main.c $(find ./src -name "*.c") -O3 -lm -o ~/.local/bin/rlasciiart
 ```
 It can also be used as a library. In that case, only the files in the `src` needs to be compiled.  
-For example, it can be compiled into a shared library like this.
+For example, it can be compiled into a shared library like this:
 ```sh
 cc -Iinclude -shared -fPIC $(find ./src -name "*.c") -O3 -lm -o librlasciiart.so
 ```
-Altough just including them separately into your build system is probably sufficient.
+Altough just including all the source files inside the `src` folder into your build system is probably sufficient.
 
 ## References
 - The [stb](https://github.com/nothings/stb) repo for the `stb_image.h` library.
